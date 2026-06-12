@@ -3,6 +3,8 @@
 import django.db.models.deletion
 from django.db import migrations, models
 
+# Auto generated with the command: python manage.py makemigrations polls
+#  makemigrations builds this file and migrate builds the database with the models defined in models.py.
 
 class Migration(migrations.Migration):
 
