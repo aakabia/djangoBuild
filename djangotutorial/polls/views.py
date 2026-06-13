@@ -1,51 +1,53 @@
-from django.http import HttpResponse
-from django.template import loader
-from .models import Question
+from django.http import HttpResponseRedirect
+from django.urls import reverse
 from django.shortcuts import render, get_object_or_404
-from django.http import Http404 
+from django.db.models import F 
+from django.views import generic 
 
 
-# creating views for the polls app
-def index(request):
-    return HttpResponse("Hello, world. You're at the polls index.")
+from .models import Question, Choice 
 
 
-def results(request, question_id):
-    response = "You're looking at the results of question %s."
-    return HttpResponse(response % question_id)
 
+# Creating Generic views for index detail and result views.
+# DetailView is a generic view that displays a detail page for a specific object. It takes a model and a template_name as arguments. The model is the model that the view will display, and the template_name is the name of the template that will be used to render the page.
+# ListView is a generic view that displays a list of objects. It takes a model and a template_name as arguments. The model is the model that the view will display, and the template_name is the name of the template that will be used to render the page. The context_object_name is the name of the variable that will be used to access the list of objects in the template. The get_queryset method is used to specify the queryset that will be used to retrieve the objects from the database. In this case, we are ordering the questions by their publication date and limiting the number of questions to 5.
+class IndexView(generic.ListView):
+    template_name = "polls/index.html"
+    context_object_name = "latest_question_list"
+
+    def get_queryset(self):
+        """Return the last five published questions."""
+        return Question.objects.order_by("-pub_date")[:5]
+
+class ResultsView(generic.DetailView):
+    model = Question
+    template_name = "polls/results.html"
 
 def vote(request, question_id):
-    return HttpResponse("You're voting on question %s." % question_id)
-
-
-# creating a view to display the latest 5 questions in the database with templates
-
-def questions(request):
-    template = loader.get_template("polls/index.html")
-    latest_question_list = Question.objects.order_by("-pub_date")[:5]
-    context = {"latest_question_list": latest_question_list}
-    return HttpResponse(template.render(context,request))
-
-
-# using the render function to simplify the code for the questions view. The render function takes the request, the template name, and the context as arguments and returns an HttpResponse object with the rendered template.
-
-def detail(request, question_id):
+    question = get_object_or_404(Question, pk=question_id)
     try:
-        question = Question.objects.get(pk=question_id)
-    except Question.DoesNotExist:
-        raise Http404("Question does not exist")
-    
-    return render(request, "polls/detail.html", {"question": question})
+        print(request.POST)
+        selected_choice = question.choice_set.get(pk=request.POST["choice"])
+    except (KeyError, Choice.DoesNotExist):
+        # Redisplay the question voting form.
+        return render(
+            request,
+            "polls/detail.html",
+            {
+                "question": question,
+                "error_message": "You didn't select a choice.",
+            },
+        )
+    else:
+        selected_choice.votes = F("votes") + 1
+        selected_choice.save()
+        # Always return an HttpResponseRedirect after successfully dealing
+        # with POST data. This prevents data from being posted twice if a
+        # user hits the Back button.
+        return HttpResponseRedirect(reverse("polls:results", args=(question.id,)))
 
 
-
-# def questions(request):
-#     latest_question_list = Question.objects.order_by("-pub_date")[:5]
-#     context = {"latest_question_list": latest_question_list}
-#     return render(request, "polls/index.html", context)
-
-
-# def detail(request, question_id):
-#     question = get_object_or_404(Question, pk=question_id)
-#     return render(request, "polls/detail.html", {"question": question})
+class DetailView(generic.DetailView):
+    model = Question
+    template_name = "polls/detail.html"
