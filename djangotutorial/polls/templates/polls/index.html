@@ -1,0 +1,17 @@
+ <!-- Template for polls questions  -->
+
+
+{% if latest_question_list %}
+    <ul>
+    {% for question in latest_question_list %}
+        <li><a href="/polls/{{ question.id }}/">{{ question.question_text }}</a></li>
+
+        <!-- using the namespace to reference URL patterns -->
+        <!-- polls:detail is the template yo use. -->
+        <!-- question.id is the id from a specific question from the list we iterate through-->
+        <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No polls are available.</p>
+{% endif %}
