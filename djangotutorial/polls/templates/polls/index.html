@@ -1,4 +1,11 @@
- <!-- Template for polls questions  -->
+<!-- Template for polls questions  -->
+
+
+<!-- loading static files and linking style sheet -->
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'polls/style.css' %}">
+
 
 
 {% if latest_question_list %}
@@ -15,3 +22,5 @@
 {% else %}
     <p>No polls are available.</p>
 {% endif %}
+    
+
