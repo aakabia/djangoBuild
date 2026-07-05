@@ -1,0 +1,1 @@
+# This initializes the tests package for the polls app. It is an empty file that is required for Python to recognize the directory as a package. This allows us to create test modules in this directory and run them using the Django test runner.
