@@ -17,7 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path , include
 
+# Add URL patterns to the project. The urlpatterns list routes URLs to views. For more information please see:
+# https://docs.djangoproject.com/en/5.2/topics/http/urls/
 
+# include the URL patterns defined in polls/urls.py. This allows us to keep the URL patterns for the polls app separate from the URL patterns for the rest of the project.
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('polls/', include('polls.urls')),
