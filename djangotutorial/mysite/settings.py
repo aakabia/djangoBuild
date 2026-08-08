@@ -33,7 +33,7 @@ SECRET_KEY = KEY
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['34.230.85.251', 'localhost', '127.0.0.1']
 
 
 # Application definition
