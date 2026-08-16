@@ -1,0 +1,81 @@
+==================================================================
+DJANGO DEPLOYMENT LOG: RASPBERRY PI OS (LINUX) & PYTHON 3.13
+==================================================================
+
+1. ENVIRONMENT & IMPORTS RESOLUTION
+----------------------------------
+* Identified built-in Python modules vs third-party packages.
+* Verified that 'os' and 'pathlib' are part of Python's standard 
+  library and require zero installation commands.
+* Isolated 'python-dotenv' as a third-party module requiring 
+  an explicit pip installation within the active virtual env.
+
+2. GIT BRANCH MANAGEMENT & SYNCHRONIZATION
+-----------------------------------------
+* Updated local repository awareness of GitHub changes using:
+  $ git fetch --all
+* Listed all available local and remote branches via:
+  $ git branch -a
+* Exchanged tracking references to view purely remote branches:
+  $ git branch -r
+* Safely transitioned workspaces into a target upstream branch:
+  $ git checkout <branch-name>
+
+3. TIMEZONE VALIDATION CORRECTION
+--------------------------------
+* Diagnosed a critical Django 'ValueError' crash during migration.
+* Root Cause: Python 3.13 strictly uses native 'zoneinfo' mapping. 
+  Shorthand abbreviations like 'EST' trigger instant crashes.
+* Fixed by updating 'settings.py' to use the official IANA name:
+  TIME_ZONE = 'America/New_York'
+
+4. POSTGRESQL ENGINE INITIALIZATION
+----------------------------------
+* Installed database engine dependencies globally onto the Linux OS.
+* Initialized administrative database terminal shell access:
+  $ sudo -i -u postgres psql
+* Altered core 'postgres' administrative password permissions to 
+  match the protected keys stored inside the local '.env' file.
+* Provisioned the blank schema database container infrastructure.
+* Executed project architecture table schema adjustments safely:
+  $ python manage.py migrate
+
+5. THE NETWORK ROUTING LOOP & ALLOWED_HOSTS
+-------------------------------------------
+* Encountered infinite browser loading circles on the desktop.
+* Root Cause: Django was bound only to local loopback (127.0.0.1).
+* Fixed by binding the server broadcast address to all network ports:
+  $ python manage.py runserver 0.0.0.0:8000
+* Configured 'ALLOWED_HOSTS' inside 'settings.py' to recognize the 
+  Raspberry Pi's specific IP address string ('192.168.40.94').
+* Verified that port numbers must be excluded from ALLOWED_HOSTS.
+
+6. PRODUCTION ARCHITECTURE: GUNICORN DAEMON & UNIX SOCKETS
+---------------------------------------------------------
+* Swapped out development servers for high-performance Gunicorn.
+* Created a permanent system background service file:
+  $ sudo nano /etc/systemd/system/gunicorn.service
+* Diagnosed 'ModuleNotFoundError: No module named djangotutorial'.
+* Root Cause: The parent directory was 'djangotutorial', but the 
+  actual inner Python package created by Django was named 'mysite'.
+* Fixed by correcting the ExecStart script targets to pull from:
+  mysite.wsgi:application
+* Successfully verified the background daemon auto-generated the 
+  temporary physical connection pipeline file:
+  djangoBuild.sock (srwxrwxrwx)
+
+7. REVERSE PROXY LAYER (NGINX CONFIGURATION)
+--------------------------------------------
+* Installed Nginx globally to handle public Port 80 web traffic.
+* Authored a dedicated routing server layout file:
+  $ sudo nano /etc/nginx/sites-available/mysite
+* Configured a true Reverse Proxy loop: Nginx intercepts requests, 
+  serves static CSS directly from STATIC_ROOT, and proxies dynamic 
+  Python views directly to the internal Gunicorn Unix socket path.
+* Eliminated default welcome profile conflicts and soft-rebooted:
+  $ sudo rm /etc/nginx/sites-enabled/default
+  $ sudo systemctl restart nginx
+
+==================================================================
+SUCCESS: App live at http://192.168.40 with CSS intact!
+==================================================================

@@ -31,13 +31,17 @@ KEY = getenv('DJANGO_SECRET_KEY')
 SECRET_KEY = KEY
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['34.230.85.251', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['34.230.85.251', 'localhost', '127.0.0.1', '192.168.40.94']
 
 
 # Application definition
 # use migrate command to create datbase models from installed_apps.
+
+
+
+
 
 INSTALLED_APPS = [
     'polls.apps.PollsConfig',
@@ -120,7 +124,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'EST'
+TIME_ZONE = 'America/New_York'
 
 USE_I18N = True
 
@@ -131,6 +135,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles' # static files for production 
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
