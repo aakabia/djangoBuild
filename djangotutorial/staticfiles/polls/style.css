@@ -1,8 +1,0 @@
-li a {
-    color: green;
-}
-
-/* adding background image */
-body {
-    background: white url("images/background.jpg") repeat;
-}
