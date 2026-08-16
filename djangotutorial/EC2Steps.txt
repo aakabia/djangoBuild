@@ -1,0 +1,27 @@
+Devops Day2  	•	1. Created the AWS EC2 Instance
+    * Launched a cloud server instance using the AWS Console.
+    * Downloaded the mandatory private key (DjangoBuild.pem) to securely connect later.
+* 2. Accessed and Updated the Instance
+    * Connected to the remote server using the terminal SSH command:bash  ssh -i /Users/akabia/Desktop/DevOps/DjangoBuild.pem ec2-user@://amazonaws.com
+    * Updated all system-level core software packages on the OS to ensure security and stability.
+* 3. Installed Python
+    * Installed Python 3 onto the EC2 instance to serve as the application's runtime environment.
+* 4. Installed Git
+    * Set up Git on the instance to pull the codebase directly from the remote repository.
+* 5. Configured the PostgreSQL Database
+    * Installed the PostgreSQL database engine locally on the EC2 machine.
+    * Initialized the server database engine, created a dedicated application database, and configured database user access credentials.
+* 6. Cloned the Project Repository
+    * Downloaded the codebase into the target server directory by running a git clone command.
+* 7. Set Up the Virtual Environment and Installed Dependencies
+    * Created an isolated Python virtual environment (venv) to keep project files separated from system files.
+    * Activated the environment and used pip to install core required frameworks including django, database connectors like psycopg, and other required libraries.
+* 8. Created the Local Environment File (.env)
+    * Created and saved a local configuration .env file to safely inject secret settings, database login credentials, and local connection variables into Django.
+* 9. Configured Security Access and Allowed Hosts
+    * Opened settings.py inside the nano text editor and updated the ALLOWED_HOSTS configuration to explicitly permit requests targeting your instance's public IP:python  ALLOWED_HOSTS = ['34.230.85.251', 'localhost', '127.0.0.1']
+    * Modified the AWS Security Group Inbound Rules via the AWS Console to open a Custom TCP hole for port 8000.
+* 10. Started the Server and Verified the Connection
+    * Executed the execution command to launch the live WSGI deployment development server bound to all incoming network interfaces:bash  python manage.py runserver 0.0.0.0:8000
+    *   
+    * Accessed the live site by typing the public IP address specifically followed by the port number (:8000) into the desktop web browser URL bar: http://34.230.85.

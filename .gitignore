@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.vscode/
+
+# Gunicorn Unix Web Sockets
+*.sock
+
+
+staticfiles/
